@@ -164,6 +164,14 @@ def build_report() -> Path:
           f"This project-defined rule flags {len(support)} of {len(data)} records; it is not a diagnosis "
           "or formal institutional standard.", small),
         PageBreak(),
+        p("Students Identified for Possible Academic Support", h1),
+        p("The following records meet the project-defined screening rule. This list is intended to guide "
+          "review of the sample data and should not be treated as a formal academic assessment.", body),
+        table([["Student", "City", "Overall Average", "Attendance"]] + [
+            [str(r["Name"]), str(r["City"]), f"{r['Overall Average']:.2f}", f"{r['Attendance']:.1f}%"]
+            for _, r in support.iterrows()
+        ], [54*mm, 42*mm, 36*mm, 36*mm], 7.3),
+        PageBreak(),
         p("9. Data Visualizations - Matplotlib", h1),
     ]
     add_chart(story, "bar_chart.png", "Figure 1. Mean overall academic performance by city.")
@@ -180,7 +188,7 @@ def build_report() -> Path:
     add_chart(story, "histogram_15_bins.png", "Figure 6. Overall-average distribution using 15 bins.", max_height=78*mm)
     story.append(PageBreak())
     story.append(p("12. Data Visualizations - Seaborn", h1))
-    add_chart(story, "scatter_plot.png", "Figure 7. Study hours versus overall average, with city as hue.")
+    add_chart(story, "scatter_plot.png", "Figure 7. Study hours versus overall average; city is shown by color and attendance by marker size.")
     add_chart(story, "box_plot.png", "Figure 8. Distribution of marks across the three subjects.")
     story.append(PageBreak())
     story.append(p("13. Data Visualizations - Seaborn (continued)", h1))
