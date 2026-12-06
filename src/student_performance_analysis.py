@@ -170,7 +170,7 @@ def generate_visualizations(data: pd.DataFrame, output_dir: Path) -> list[Path]:
         save(fig, f"histogram_{bins}_bins.png")
 
     fig, ax = plt.subplots(figsize=(9, 5.8))
-    sns.scatterplot(data=data, x="Study Hours", y="Overall Average", hue="City", s=85, alpha=0.85, ax=ax)
+    sns.scatterplot(data=data, x="Study Hours", y="Overall Average", hue="City", size="Attendance", sizes=(35, 230), alpha=0.85, ax=ax)
     ax.set(title="Study Hours vs Overall Academic Average", xlabel="Study hours", ylabel="Overall average (out of 100)")
     save(fig, "scatter_plot.png")
 
